@@ -1,27 +1,40 @@
-// Aguarda o documento HTML ser totalmente carregado antes de rodar o script
+/* ═══════════════════════════════════════════════════════════════
+   NORMATIVA SOLUÇÕES · main.js
+   Funcionalidade: Analytics, Smooth Scroll e UX
+   ═══════════════════════════════════════════════════════════════ */
+
 document.addEventListener('DOMContentLoaded', () => {
     
-    // Seleciona todos os elementos que possuem a classe '.link-card'
-    const linkCards = document.querySelectorAll('.link-card');
+    // 1. Smooth Scroll para os links internos (Serviços, Sobre, etc)
+    const internalLinks = document.querySelectorAll('a[href^="#"]');
+    
+    internalLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if(targetId === "#") return; // Ignora links vazios
 
-    // Percorre cada um dos cartões encontrados
-    linkCards.forEach(card => {
-        // Adiciona um "ouvinte" que dispara uma ação ao clicar no cartão
-        card.addEventListener('click', function(event) {
+            e.preventDefault();
+            const targetElement = document.querySelector(targetId);
             
-            // O comando abaixo impede o comportamento padrão do HTML de pular a página quando o link é '#'
-            event.preventDefault();
-            
-            // Captura o texto exato do serviço que foi clicado
-            const serviceName = this.querySelector('.link-title').innerText;
-            
-            // Registra o clique no console do navegador (tecla F12) - Útil para você monitorar no futuro
-            console.log(`[Log de Sistema] Usuário clicou no botão: ${serviceName}`);
-            
-            // Um alerta provisório só para dar feedback a quem clicar, até você colocar os links reais (WhatsApp, etc.)
-            alert(`Redirecionando para: ${serviceName}\n\n(Esta é uma função temporária. Em breve levará ao destino real!)`);
+            if(targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
         });
     });
 
-    console.log("Sistema da Normativa Soluções inicializado com sucesso.");
+    // 2. Log de Eventos (Simulação de Analytics)
+    // Isso ajuda a saber quais serviços os clientes mais clicam
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+        card.addEventListener('click', () => {
+            const service = card.getAttribute('data-service');
+            console.log(`[Analytics] Interesse em: ${service}`);
+            // Aqui poderíamos enviar o dado para um Google Analytics, por exemplo.
+        });
+    });
+
+    console.log("Motor Normativa Soluções: Operacional.");
 });
